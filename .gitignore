@@ -1,0 +1,37 @@
+# CMake and native tooling
+build*/
+out/
+CMakeUserPresets.json
+compile_commands.json
+
+# Emscripten SDK and generated bridge output
+.emsdk/
+web/public/wasm/
+
+# Node and browser tests
+node_modules/
+web/node_modules/
+web/dist/
+web/.playwright/
+web/playwright-report/
+web/test-results/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Coverage, logs, and local configuration
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

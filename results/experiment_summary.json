@@ -1,0 +1,11 @@
+{
+  "seed": 20260811,
+  "sets_per_utilization_level": 200,
+  "above_bound_example": {
+    "utilization": 0.900000,
+    "liu_layland_bound": 0.779763,
+    "rta_schedulable": true,
+    "simulation_deadline_misses": 0
+  },
+  "response_time_exact_agreements": 24
+}

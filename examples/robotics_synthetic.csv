@@ -1,0 +1,7 @@
+# Synthetic illustrative execution times; not measurements from real hardware.
+name,C,T,D,offset,priority
+IMU_sampling,1,10,10,0,2
+control_loop,2,20,20,0,3
+motor_communication,2,25,25,0,4
+safety_monitor,1,50,50,0,1
+telemetry_logging,4,100,100,7,5

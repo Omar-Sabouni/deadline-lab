@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DeadlineLab">
+  <rect width="64" height="64" rx="15" fill="#112b37"/>
+  <path d="M13 44h38M17 35h11v9H17zm16-14h13v23H33z" fill="#e8b85d"/>
+  <path d="M12 14h40" stroke="#4fb5aa" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="28" cy="35" r="3" fill="#f5f1e8"/>
+</svg>

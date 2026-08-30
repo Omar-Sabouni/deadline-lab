@@ -1,0 +1,23 @@
+{
+  "policy": "RM",
+  "horizon": 200,
+  "simulated_until": 200,
+  "trace_level": "full",
+  "termination_reason": "horizon_reached",
+  "truncated": false,
+  "cpu_utilization": 0.34000000000000002,
+  "preemptions": 2,
+  "context_switches": 22,
+  "deadline_misses": 0,
+  "maximum_lateness": -9,
+  "pending_jobs": 0,
+  "oldest_pending_age": null,
+  "maximum_pending_tardiness": null,
+  "tasks": {
+    "IMU_sampling": {"releases": 20, "completions": 20, "deadline_misses": 0, "average_response_time": 1, "worst_response_time": 1, "maximum_lateness": -9, "pending_jobs": 0, "oldest_pending_age": null, "maximum_pending_tardiness": null},
+    "control_loop": {"releases": 10, "completions": 10, "deadline_misses": 0, "average_response_time": 3, "worst_response_time": 3, "maximum_lateness": -17, "pending_jobs": 0, "oldest_pending_age": null, "maximum_pending_tardiness": null},
+    "motor_communication": {"releases": 8, "completions": 8, "deadline_misses": 0, "average_response_time": 3, "worst_response_time": 5, "maximum_lateness": -20, "pending_jobs": 0, "oldest_pending_age": null, "maximum_pending_tardiness": null},
+    "safety_monitor": {"releases": 4, "completions": 4, "deadline_misses": 0, "average_response_time": 5, "worst_response_time": 6, "maximum_lateness": -44, "pending_jobs": 0, "oldest_pending_age": null, "maximum_pending_tardiness": null},
+    "telemetry_logging": {"releases": 2, "completions": 2, "deadline_misses": 0, "average_response_time": 5, "worst_response_time": 5, "maximum_lateness": -95, "pending_jobs": 0, "oldest_pending_age": null, "maximum_pending_tardiness": null}
+  }
+}

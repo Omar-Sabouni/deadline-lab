@@ -1,0 +1,362 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CMAKE_BUILD_PARALLEL_LEVEL: "2"
+  CTEST_OUTPUT_ON_FAILURE: "1"
+
+jobs:
+  native-gcc:
+    name: Native / GCC / Release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.8"
+          cache: pip
+
+      - name: Install plotting dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+
+      - name: Configure
+        run: cmake --preset ci-gcc-release
+
+      - name: Build
+        run: cmake --build --preset ci-gcc-release
+
+      - name: Test
+        run: ctest --preset ci-gcc-release
+
+      - name: Install and smoke-test the package
+        env:
+          INSTALL_ROOT: ${{ runner.temp }}/deadlinelab-linux-x86_64
+        run: |
+          cmake --install build/ci-gcc-release --prefix "$INSTALL_ROOT"
+          "$INSTALL_ROOT/bin/deadlinelab" --version
+          "$INSTALL_ROOT/bin/deadlinelab" analyze \
+            --input examples/single_task.csv \
+            --policy rm
+
+      - name: Create checksummed Linux archive
+        env:
+          INSTALL_ROOT: ${{ runner.temp }}/deadlinelab-linux-x86_64
+          ARCHIVE: ${{ runner.temp }}/deadlinelab-linux-x86_64.tar.gz
+        run: |
+          tar -C "$INSTALL_ROOT" -czf "$ARCHIVE" .
+          cd "${ARCHIVE%/*}"
+          sha256sum "${ARCHIVE##*/}" > "${ARCHIVE##*/}.sha256"
+
+      - name: Upload Linux package
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: deadlinelab-linux-x86_64
+          path: |
+            ${{ runner.temp }}/deadlinelab-linux-x86_64.tar.gz
+            ${{ runner.temp }}/deadlinelab-linux-x86_64.tar.gz.sha256
+          if-no-files-found: error
+          retention-days: 7
+
+  native-clang-sanitizers:
+    name: Native / Clang / ASan + UBSan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      ASAN_OPTIONS: detect_leaks=1:strict_string_checks=1:check_initialization_order=1:halt_on_error=1
+      UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Configure
+        run: cmake --preset ci-clang-sanitizers
+
+      - name: Build
+        run: cmake --build --preset ci-clang-sanitizers
+
+      - name: Test under sanitizers
+        run: ctest --preset ci-clang-sanitizers
+
+  native-msvc:
+    name: Native / MSVC / Release
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.8"
+
+      - name: Configure
+        run: cmake --preset ci-msvc-release
+
+      - name: Build
+        run: cmake --build --preset ci-msvc-release
+
+      - name: Test
+        run: ctest --preset ci-msvc-release --exclude-regex "^experiment_cli$"
+
+      - name: Verify deterministic experiment semantics
+        shell: pwsh
+        run: |
+          $outputDir = Join-Path $env:RUNNER_TEMP "deadlinelab-windows-experiments"
+          New-Item -ItemType Directory -Force $outputDir | Out-Null
+          & "build/ci-msvc-release/Release/deadlinelab_experiments.exe" `
+            --output $outputDir `
+            --sets 200 `
+            --seed 20260811
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          $summaryPath = Join-Path $outputDir "experiment_summary.json"
+          $summary = Get-Content -Raw $summaryPath | ConvertFrom-Json
+          if ($summary.seed -ne 20260811) { throw "Experiment seed drifted." }
+          if ($summary.sets_per_utilization_level -ne 200) {
+            throw "Experiment set count drifted."
+          }
+          if (-not $summary.above_bound_example.rta_schedulable) {
+            throw "RTA no longer proves the above-bound scenario."
+          }
+          if ($summary.above_bound_example.simulation_deadline_misses -ne 0) {
+            throw "The above-bound scenario now misses a deadline."
+          }
+          if ($summary.response_time_exact_agreements -ne 24) {
+            throw "Analytical/simulated response agreement drifted."
+          }
+
+      - name: Install and smoke-test the package
+        shell: pwsh
+        run: |
+          $installRoot = Join-Path $env:RUNNER_TEMP "deadlinelab-windows-x64"
+          cmake --install build/ci-msvc-release --config Release --prefix $installRoot
+          & "$installRoot/bin/deadlinelab.exe" --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & "$installRoot/bin/deadlinelab.exe" analyze `
+            --input examples/single_task.csv `
+            --policy rm
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Create checksummed Windows archive
+        shell: pwsh
+        run: |
+          $installRoot = Join-Path $env:RUNNER_TEMP "deadlinelab-windows-x64"
+          $archive = Join-Path $env:RUNNER_TEMP "deadlinelab-windows-x64.zip"
+          Compress-Archive -Path "$installRoot/*" -DestinationPath $archive
+          $digest = (Get-FileHash -Algorithm SHA256 $archive).Hash.ToLowerInvariant()
+          "$digest  deadlinelab-windows-x64.zip" |
+            Set-Content -NoNewline "${archive}.sha256"
+
+      - name: Upload Windows package
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: deadlinelab-windows-x64
+          path: |
+            ${{ runner.temp }}/deadlinelab-windows-x64.zip
+            ${{ runner.temp }}/deadlinelab-windows-x64.zip.sha256
+          if-no-files-found: error
+          retention-days: 7
+
+  deterministic-artifacts:
+    name: Deterministic experiments and figures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12.8"
+          cache: pip
+
+      - name: Install pinned plotting dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+
+      - name: Configure
+        run: cmake --preset ci-gcc-release
+
+      - name: Regenerate canonical artifacts
+        run: cmake --build --preset ci-gcc-release --target charts
+
+      - name: Verify the repository is reproducible
+        run: |
+          git diff --exit-code -- \
+            'results/*.csv' \
+            'results/*.json' \
+            'results/*.txt'
+          test -z "$(git status --porcelain --untracked-files=all -- \
+            'results/*.csv' \
+            'results/*.json' \
+            'results/*.txt')"
+
+      - name: Preserve drift for diagnosis
+        if: failure()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: artifact-drift
+          path: results/
+          if-no-files-found: error
+          retention-days: 3
+
+  web:
+    name: Web / WASM / Chromium + Firefox
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Check out Emscripten SDK 5.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          repository: emscripten-core/emsdk
+          ref: 14c18b569f55138fe4963924162244251f454fb0 # 5.0.1
+          path: .emsdk
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "22.22.0"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Cache Emscripten toolchain
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: |
+            .emsdk/downloads
+            .emsdk/node
+            .emsdk/python
+            .emsdk/upstream
+          key: emsdk-${{ runner.os }}-5.0.1
+
+      - name: Install Emscripten SDK
+        run: |
+          ./.emsdk/emsdk install 5.0.1
+          ./.emsdk/emsdk activate 5.0.1
+          echo "EMSDK=${GITHUB_WORKSPACE}/.emsdk" >> "$GITHUB_ENV"
+          echo "${GITHUB_WORKSPACE}/.emsdk" >> "$GITHUB_PATH"
+          echo "${GITHUB_WORKSPACE}/.emsdk/upstream/emscripten" >> "$GITHUB_PATH"
+
+      - name: Install web dependencies
+        working-directory: web
+        run: npm ci
+
+      - name: Audit production dependencies
+        working-directory: web
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Build the C++ WebAssembly engine
+        run: |
+          cmake --preset wasm-release
+          cmake --build --preset wasm-release
+          mkdir -p web/public/wasm
+          cmake -E copy_if_different \
+            build/wasm-release/wasm/deadlinelab.js \
+            web/public/wasm/deadlinelab.js
+          cmake -E copy_if_different \
+            build/wasm-release/wasm/deadlinelab.wasm \
+            web/public/wasm/deadlinelab.wasm
+
+      - name: Build the native parity reference
+        run: |
+          cmake --preset native-release
+          cmake --build --preset native-release --target deadlinelab
+
+      - name: Type-check the Studio
+        working-directory: web
+        run: npm run typecheck
+
+      - name: Build the Studio
+        working-directory: web
+        env:
+          VITE_BASE_PATH: /deadline-lab/
+        run: npm run build
+
+      - name: Enforce the compressed bundle budget
+        shell: bash
+        run: |
+          compressed_bytes="$(tar --sort=name --mtime='UTC 1970-01-01' -cf - -C web/dist . | gzip -9 | wc -c)"
+          echo "Compressed site archive: ${compressed_bytes} bytes"
+          test "$compressed_bytes" -le 1572864
+
+      - name: Install Playwright browsers
+        working-directory: web
+        run: npx playwright install --with-deps chromium firefox
+
+      - name: Verify native and WebAssembly parity
+        working-directory: web
+        env:
+          DEADLINELAB_NATIVE_CLI: ${{ github.workspace }}/build/native-release/deadlinelab
+        run: npm run test:parity
+
+      - name: Run browser smoke tests
+        working-directory: web
+        shell: bash
+        run: |
+          npm run preview > "$RUNNER_TEMP/deadlinelab-preview.log" 2>&1 &
+          preview_pid=$!
+          trap 'kill "$preview_pid" 2>/dev/null || true' EXIT
+
+          for attempt in {1..30}; do
+            if curl --fail --silent --show-error \
+              http://127.0.0.1:4173/deadline-lab/ > /dev/null; then
+              break
+            fi
+            if [[ "$attempt" == 30 ]]; then
+              cat "$RUNNER_TEMP/deadlinelab-preview.log"
+              exit 1
+            fi
+            sleep 1
+          done
+
+          PLAYWRIGHT_BASE_URL=http://127.0.0.1:4173/deadline-lab/ \
+            npm run test:e2e:run
+
+      - name: Upload browser diagnostics
+        if: failure()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: playwright-diagnostics
+          path: |
+            web/.playwright/report/
+            web/.playwright/results/
+          if-no-files-found: ignore
+          retention-days: 3
+
+      - name: Upload deployable web build
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        with:
+          name: deadlinelab-studio
+          path: web/dist/
+          if-no-files-found: error
+          retention-days: 7

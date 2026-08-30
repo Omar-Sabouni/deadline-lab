@@ -1,0 +1,203 @@
+time,event,task_name,job_number,release_time,absolute_deadline,remaining_time,detail
+0,release,IMU_sampling,1,0,10,1,periodic release
+0,release,control_loop,1,0,20,2,periodic release
+0,release,motor_communication,1,0,25,2,periodic release
+0,release,safety_monitor,1,0,50,1,periodic release
+0,start,IMU_sampling,1,0,10,1,first dispatch
+0,execute,IMU_sampling,1,0,10,0,"executed during [0,1)"
+1,completion,IMU_sampling,1,0,10,0,job completed
+1,start,control_loop,1,0,20,2,first dispatch
+1,execute,control_loop,1,0,20,1,"executed during [1,2)"
+2,execute,control_loop,1,0,20,0,"executed during [2,3)"
+3,completion,control_loop,1,0,20,0,job completed
+3,start,motor_communication,1,0,25,2,first dispatch
+3,execute,motor_communication,1,0,25,1,"executed during [3,4)"
+4,execute,motor_communication,1,0,25,0,"executed during [4,5)"
+5,completion,motor_communication,1,0,25,0,job completed
+5,start,safety_monitor,1,0,50,1,first dispatch
+5,execute,safety_monitor,1,0,50,0,"executed during [5,6)"
+6,completion,safety_monitor,1,0,50,0,job completed
+7,release,telemetry_logging,1,7,107,4,periodic release
+7,start,telemetry_logging,1,7,107,4,first dispatch
+7,execute,telemetry_logging,1,7,107,3,"executed during [7,8)"
+8,execute,telemetry_logging,1,7,107,2,"executed during [8,9)"
+9,execute,telemetry_logging,1,7,107,1,"executed during [9,10)"
+10,release,IMU_sampling,2,10,20,1,periodic release
+10,preemption,telemetry_logging,1,7,107,1,preempted by IMU_sampling
+10,start,IMU_sampling,2,10,20,1,first dispatch
+10,execute,IMU_sampling,2,10,20,0,"executed during [10,11)"
+11,completion,IMU_sampling,2,10,20,0,job completed
+11,execute,telemetry_logging,1,7,107,0,"executed during [11,12)"
+12,completion,telemetry_logging,1,7,107,0,job completed
+20,release,IMU_sampling,3,20,30,1,periodic release
+20,release,control_loop,2,20,40,2,periodic release
+20,start,IMU_sampling,3,20,30,1,first dispatch
+20,execute,IMU_sampling,3,20,30,0,"executed during [20,21)"
+21,completion,IMU_sampling,3,20,30,0,job completed
+21,start,control_loop,2,20,40,2,first dispatch
+21,execute,control_loop,2,20,40,1,"executed during [21,22)"
+22,execute,control_loop,2,20,40,0,"executed during [22,23)"
+23,completion,control_loop,2,20,40,0,job completed
+25,release,motor_communication,2,25,50,2,periodic release
+25,start,motor_communication,2,25,50,2,first dispatch
+25,execute,motor_communication,2,25,50,1,"executed during [25,26)"
+26,execute,motor_communication,2,25,50,0,"executed during [26,27)"
+27,completion,motor_communication,2,25,50,0,job completed
+30,release,IMU_sampling,4,30,40,1,periodic release
+30,start,IMU_sampling,4,30,40,1,first dispatch
+30,execute,IMU_sampling,4,30,40,0,"executed during [30,31)"
+31,completion,IMU_sampling,4,30,40,0,job completed
+40,release,IMU_sampling,5,40,50,1,periodic release
+40,release,control_loop,3,40,60,2,periodic release
+40,start,IMU_sampling,5,40,50,1,first dispatch
+40,execute,IMU_sampling,5,40,50,0,"executed during [40,41)"
+41,completion,IMU_sampling,5,40,50,0,job completed
+41,start,control_loop,3,40,60,2,first dispatch
+41,execute,control_loop,3,40,60,1,"executed during [41,42)"
+42,execute,control_loop,3,40,60,0,"executed during [42,43)"
+43,completion,control_loop,3,40,60,0,job completed
+50,release,IMU_sampling,6,50,60,1,periodic release
+50,release,motor_communication,3,50,75,2,periodic release
+50,release,safety_monitor,2,50,100,1,periodic release
+50,start,IMU_sampling,6,50,60,1,first dispatch
+50,execute,IMU_sampling,6,50,60,0,"executed during [50,51)"
+51,completion,IMU_sampling,6,50,60,0,job completed
+51,start,motor_communication,3,50,75,2,first dispatch
+51,execute,motor_communication,3,50,75,1,"executed during [51,52)"
+52,execute,motor_communication,3,50,75,0,"executed during [52,53)"
+53,completion,motor_communication,3,50,75,0,job completed
+53,start,safety_monitor,2,50,100,1,first dispatch
+53,execute,safety_monitor,2,50,100,0,"executed during [53,54)"
+54,completion,safety_monitor,2,50,100,0,job completed
+60,release,IMU_sampling,7,60,70,1,periodic release
+60,release,control_loop,4,60,80,2,periodic release
+60,start,IMU_sampling,7,60,70,1,first dispatch
+60,execute,IMU_sampling,7,60,70,0,"executed during [60,61)"
+61,completion,IMU_sampling,7,60,70,0,job completed
+61,start,control_loop,4,60,80,2,first dispatch
+61,execute,control_loop,4,60,80,1,"executed during [61,62)"
+62,execute,control_loop,4,60,80,0,"executed during [62,63)"
+63,completion,control_loop,4,60,80,0,job completed
+70,release,IMU_sampling,8,70,80,1,periodic release
+70,start,IMU_sampling,8,70,80,1,first dispatch
+70,execute,IMU_sampling,8,70,80,0,"executed during [70,71)"
+71,completion,IMU_sampling,8,70,80,0,job completed
+75,release,motor_communication,4,75,100,2,periodic release
+75,start,motor_communication,4,75,100,2,first dispatch
+75,execute,motor_communication,4,75,100,1,"executed during [75,76)"
+76,execute,motor_communication,4,75,100,0,"executed during [76,77)"
+77,completion,motor_communication,4,75,100,0,job completed
+80,release,IMU_sampling,9,80,90,1,periodic release
+80,release,control_loop,5,80,100,2,periodic release
+80,start,IMU_sampling,9,80,90,1,first dispatch
+80,execute,IMU_sampling,9,80,90,0,"executed during [80,81)"
+81,completion,IMU_sampling,9,80,90,0,job completed
+81,start,control_loop,5,80,100,2,first dispatch
+81,execute,control_loop,5,80,100,1,"executed during [81,82)"
+82,execute,control_loop,5,80,100,0,"executed during [82,83)"
+83,completion,control_loop,5,80,100,0,job completed
+90,release,IMU_sampling,10,90,100,1,periodic release
+90,start,IMU_sampling,10,90,100,1,first dispatch
+90,execute,IMU_sampling,10,90,100,0,"executed during [90,91)"
+91,completion,IMU_sampling,10,90,100,0,job completed
+100,release,IMU_sampling,11,100,110,1,periodic release
+100,release,control_loop,6,100,120,2,periodic release
+100,release,motor_communication,5,100,125,2,periodic release
+100,release,safety_monitor,3,100,150,1,periodic release
+100,start,IMU_sampling,11,100,110,1,first dispatch
+100,execute,IMU_sampling,11,100,110,0,"executed during [100,101)"
+101,completion,IMU_sampling,11,100,110,0,job completed
+101,start,control_loop,6,100,120,2,first dispatch
+101,execute,control_loop,6,100,120,1,"executed during [101,102)"
+102,execute,control_loop,6,100,120,0,"executed during [102,103)"
+103,completion,control_loop,6,100,120,0,job completed
+103,start,motor_communication,5,100,125,2,first dispatch
+103,execute,motor_communication,5,100,125,1,"executed during [103,104)"
+104,execute,motor_communication,5,100,125,0,"executed during [104,105)"
+105,completion,motor_communication,5,100,125,0,job completed
+105,start,safety_monitor,3,100,150,1,first dispatch
+105,execute,safety_monitor,3,100,150,0,"executed during [105,106)"
+106,completion,safety_monitor,3,100,150,0,job completed
+107,release,telemetry_logging,2,107,207,4,periodic release
+107,start,telemetry_logging,2,107,207,4,first dispatch
+107,execute,telemetry_logging,2,107,207,3,"executed during [107,108)"
+108,execute,telemetry_logging,2,107,207,2,"executed during [108,109)"
+109,execute,telemetry_logging,2,107,207,1,"executed during [109,110)"
+110,release,IMU_sampling,12,110,120,1,periodic release
+110,preemption,telemetry_logging,2,107,207,1,preempted by IMU_sampling
+110,start,IMU_sampling,12,110,120,1,first dispatch
+110,execute,IMU_sampling,12,110,120,0,"executed during [110,111)"
+111,completion,IMU_sampling,12,110,120,0,job completed
+111,execute,telemetry_logging,2,107,207,0,"executed during [111,112)"
+112,completion,telemetry_logging,2,107,207,0,job completed
+120,release,IMU_sampling,13,120,130,1,periodic release
+120,release,control_loop,7,120,140,2,periodic release
+120,start,IMU_sampling,13,120,130,1,first dispatch
+120,execute,IMU_sampling,13,120,130,0,"executed during [120,121)"
+121,completion,IMU_sampling,13,120,130,0,job completed
+121,start,control_loop,7,120,140,2,first dispatch
+121,execute,control_loop,7,120,140,1,"executed during [121,122)"
+122,execute,control_loop,7,120,140,0,"executed during [122,123)"
+123,completion,control_loop,7,120,140,0,job completed
+125,release,motor_communication,6,125,150,2,periodic release
+125,start,motor_communication,6,125,150,2,first dispatch
+125,execute,motor_communication,6,125,150,1,"executed during [125,126)"
+126,execute,motor_communication,6,125,150,0,"executed during [126,127)"
+127,completion,motor_communication,6,125,150,0,job completed
+130,release,IMU_sampling,14,130,140,1,periodic release
+130,start,IMU_sampling,14,130,140,1,first dispatch
+130,execute,IMU_sampling,14,130,140,0,"executed during [130,131)"
+131,completion,IMU_sampling,14,130,140,0,job completed
+140,release,IMU_sampling,15,140,150,1,periodic release
+140,release,control_loop,8,140,160,2,periodic release
+140,start,IMU_sampling,15,140,150,1,first dispatch
+140,execute,IMU_sampling,15,140,150,0,"executed during [140,141)"
+141,completion,IMU_sampling,15,140,150,0,job completed
+141,start,control_loop,8,140,160,2,first dispatch
+141,execute,control_loop,8,140,160,1,"executed during [141,142)"
+142,execute,control_loop,8,140,160,0,"executed during [142,143)"
+143,completion,control_loop,8,140,160,0,job completed
+150,release,IMU_sampling,16,150,160,1,periodic release
+150,release,motor_communication,7,150,175,2,periodic release
+150,release,safety_monitor,4,150,200,1,periodic release
+150,start,IMU_sampling,16,150,160,1,first dispatch
+150,execute,IMU_sampling,16,150,160,0,"executed during [150,151)"
+151,completion,IMU_sampling,16,150,160,0,job completed
+151,start,motor_communication,7,150,175,2,first dispatch
+151,execute,motor_communication,7,150,175,1,"executed during [151,152)"
+152,execute,motor_communication,7,150,175,0,"executed during [152,153)"
+153,completion,motor_communication,7,150,175,0,job completed
+153,start,safety_monitor,4,150,200,1,first dispatch
+153,execute,safety_monitor,4,150,200,0,"executed during [153,154)"
+154,completion,safety_monitor,4,150,200,0,job completed
+160,release,IMU_sampling,17,160,170,1,periodic release
+160,release,control_loop,9,160,180,2,periodic release
+160,start,IMU_sampling,17,160,170,1,first dispatch
+160,execute,IMU_sampling,17,160,170,0,"executed during [160,161)"
+161,completion,IMU_sampling,17,160,170,0,job completed
+161,start,control_loop,9,160,180,2,first dispatch
+161,execute,control_loop,9,160,180,1,"executed during [161,162)"
+162,execute,control_loop,9,160,180,0,"executed during [162,163)"
+163,completion,control_loop,9,160,180,0,job completed
+170,release,IMU_sampling,18,170,180,1,periodic release
+170,start,IMU_sampling,18,170,180,1,first dispatch
+170,execute,IMU_sampling,18,170,180,0,"executed during [170,171)"
+171,completion,IMU_sampling,18,170,180,0,job completed
+175,release,motor_communication,8,175,200,2,periodic release
+175,start,motor_communication,8,175,200,2,first dispatch
+175,execute,motor_communication,8,175,200,1,"executed during [175,176)"
+176,execute,motor_communication,8,175,200,0,"executed during [176,177)"
+177,completion,motor_communication,8,175,200,0,job completed
+180,release,IMU_sampling,19,180,190,1,periodic release
+180,release,control_loop,10,180,200,2,periodic release
+180,start,IMU_sampling,19,180,190,1,first dispatch
+180,execute,IMU_sampling,19,180,190,0,"executed during [180,181)"
+181,completion,IMU_sampling,19,180,190,0,job completed
+181,start,control_loop,10,180,200,2,first dispatch
+181,execute,control_loop,10,180,200,1,"executed during [181,182)"
+182,execute,control_loop,10,180,200,0,"executed during [182,183)"
+183,completion,control_loop,10,180,200,0,job completed
+190,release,IMU_sampling,20,190,200,1,periodic release
+190,start,IMU_sampling,20,190,200,1,first dispatch
+190,execute,IMU_sampling,20,190,200,0,"executed during [190,191)"
+191,completion,IMU_sampling,20,190,200,0,job completed
