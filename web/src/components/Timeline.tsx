@@ -461,7 +461,6 @@ export function Timeline({
     >
       <div className="timeline__header">
         <div>
-          <p className="timeline__eyebrow">Bounded simulation</p>
           <h2 id={`${clipId}-heading`}>Execution timeline</h2>
           <p className="timeline__range" aria-live="polite">
             Viewing {formatTime(domain.start)}–{formatTime(domain.end)} of {formatTime(fullHorizon)}

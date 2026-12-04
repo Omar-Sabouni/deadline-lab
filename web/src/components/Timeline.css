@@ -33,14 +33,6 @@
   font-size: 0.95rem;
 }
 
-.timeline__eyebrow {
-  margin-block-end: 0.3rem;
-  color: #0f766e;
-  font-size: 0.72rem;
-  font-weight: 750;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
 
 .timeline__range,
 .timeline__instructions,

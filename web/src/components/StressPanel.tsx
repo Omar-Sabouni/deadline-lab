@@ -36,7 +36,6 @@ export function StressPanel({
     <section className="panel stress-panel" aria-labelledby="stress-heading">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">Robustness probe</p>
           <h2 id="stress-heading">How much WCET can the proof absorb?</h2>
         </div>
         {result?.headroom.applicable ? (

@@ -488,17 +488,11 @@ function App() {
               <button className="button primary" type="button" onClick={() => runGuidedStep(2, "rm")}>Run the guided case</button>
               <a className="button secondary" href="#studio-workspace">Build a task set</a>
             </div>
-            <div className="trust-strip" aria-label="Project capabilities">
-              <span><strong>C++20</strong> engine</span>
-              <span><strong>WebAssembly</strong> worker</span>
-              <span><strong>Deterministic</strong> reports</span>
-            </div>
           </div>
           <aside className="hero-demo" aria-labelledby="guided-heading">
             <div className="hero-demo-header">
               <div>
-                <p className="eyebrow">60-second guided failure</p>
-                <h2 id="guided-heading">One task. Three turning points.</h2>
+                <h2 id="guided-heading">Guided example</h2>
               </div>
               <span className="synthetic-label">Synthetic workload</span>
             </div>
@@ -537,7 +531,6 @@ function App() {
           <div className="panel editor-panel">
             <div className="workspace-toolbar">
               <div>
-                <p className="eyebrow">Scenario builder</p>
                 <h2 id="workspace-heading">Describe the workload</h2>
               </div>
               <div className="toolbar-actions">
@@ -557,7 +550,6 @@ function App() {
 
           <aside className="panel run-panel" aria-labelledby="run-heading">
             <div>
-              <p className="eyebrow">Engine controls</p>
               <h2 id="run-heading">Choose the decision rule</h2>
             </div>
             <PolicyPicker
@@ -656,8 +648,7 @@ function App() {
 
         <section className="panel evidence-export" aria-labelledby="export-heading">
           <div>
-            <p className="eyebrow">Portable evidence</p>
-            <h2 id="export-heading">Take the result with you.</h2>
+            <h2 id="export-heading">Export report</h2>
             <p>Reports include the task model, analytical outcome, bounded simulation and synthetic-data label. No local filesystem paths are included.</p>
           </div>
           <div className="export-actions">

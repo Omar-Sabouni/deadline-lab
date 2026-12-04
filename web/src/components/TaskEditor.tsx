@@ -48,7 +48,6 @@ export function TaskEditor({ tasks, policy, disabled = false, onChange }: TaskEd
     <div className="task-editor">
       <div className="section-heading compact-heading">
         <div>
-          <p className="eyebrow">Workload</p>
           <h2>Task model</h2>
         </div>
         <button

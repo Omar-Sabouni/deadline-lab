@@ -11,7 +11,6 @@ export function PriorityInversion({ withoutInheritance = 7, withInheritance = 3 
   return (
     <section className="panel inversion-panel" aria-labelledby="inversion-heading">
       <div className="inversion-copy">
-        <p className="eyebrow">Concurrency case study</p>
         <h2 id="inversion-heading">Priority inheritance shortens high-priority blocking.</h2>
         <p>
           A low-priority task owns a shared resource. Without inheritance, a medium-priority task can delay

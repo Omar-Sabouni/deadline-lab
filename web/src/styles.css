@@ -293,7 +293,6 @@
     font-style: normal;
   }
 
-  .eyebrow,
   .overline {
     display: inline-flex;
     align-items: center;
@@ -307,7 +306,6 @@
     text-transform: uppercase;
   }
 
-  .eyebrow::before,
   .overline::before {
     width: 1.7rem;
     height: 2px;
@@ -1306,30 +1304,9 @@
     text-wrap: pretty;
   }
 
-  .trust-strip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.65rem 1.25rem;
-    margin-top: 2rem;
-    color: var(--ink-600);
-    font-family: var(--mono);
-    font-size: 0.67rem;
-  }
 
-  .trust-strip span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-  }
 
-  .trust-strip span::before {
-    color: var(--teal-600);
-    content: "✓";
-  }
 
-  .trust-strip strong {
-    color: var(--ink-800);
-  }
 
   .hero-demo {
     position: relative;
@@ -1356,9 +1333,6 @@
     pointer-events: none;
   }
 
-  .hero-demo .eyebrow {
-    color: #8ad1c9;
-  }
 
   .hero-demo h2 {
     color: white;
@@ -1508,16 +1482,6 @@
   .workspace-toolbar {
     align-items: flex-start;
     margin-bottom: 1.4rem;
-  }
-
-  .workspace-toolbar .eyebrow,
-  .compact-heading .eyebrow,
-  .results-heading .eyebrow,
-  .result-card-header .eyebrow,
-  .section-heading .eyebrow,
-  .inversion-panel .eyebrow,
-  .evidence-export .eyebrow {
-    margin-bottom: 0.38rem;
   }
 
   .toolbar-actions { justify-content: flex-end; }
@@ -1707,7 +1671,6 @@
   .spinner.light { width: 1rem; height: 1rem; border-color: rgb(255 255 255 / 35%); border-top-color: white; }
 
   .comparison-panel { margin-top: 1rem; }
-  .comparison-note { max-width: 25rem; text-align: right; }
   .comparison-table { width: 100%; min-width: 49rem; font-size: 0.72rem; font-variant-numeric: tabular-nums; }
   .comparison-table th, .comparison-table td { padding: 0.7rem; border-bottom: 1px solid var(--border-subtle); text-align: left; }
   .comparison-table thead th { color: var(--ink-500); font-size: 0.58rem; letter-spacing: 0.05em; text-transform: uppercase; }
@@ -1817,7 +1780,7 @@
     .mobile-policy-select { position: static; width: 100%; height: auto; min-height: 2.62rem; padding: 0.58rem 0.72rem; opacity: 1; pointer-events: auto; }
     .result-card-header .status-pill { align-self: flex-start; }
     .compact-metrics, .simulation-card .compact-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .comparison-note, .results-heading > p { text-align: left; }
+    .results-heading > p { text-align: left; }
     .headroom-stats { gap: 0.4rem; }
     .headroom-stats dd { font-size: 1.1rem; }
     .diagnostics-drawer dl { grid-template-columns: 1fr; }

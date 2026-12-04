@@ -37,7 +37,6 @@ function ProofPanel({ result }: { result: ResultView }) {
     <section className="result-card proof-card" aria-labelledby="proof-heading">
       <div className="result-card-header">
         <div>
-          <p className="eyebrow">Question 01 · proof</p>
           <h3 id="proof-heading">Can every job meet its deadline?</h3>
         </div>
         <span className={`status-pill ${tone}`} data-testid="proof-outcome">
@@ -116,7 +115,6 @@ function SimulationPanel({ result }: { result: ResultView }) {
     <section className="result-card simulation-card" aria-labelledby="simulation-heading">
       <div className="result-card-header">
         <div>
-          <p className="eyebrow">Question 02 · observation</p>
           <h3 id="simulation-heading">What happens inside this horizon?</h3>
         </div>
         <span className={`status-pill ${misses > 0 ? "bad" : "good"}`}>
@@ -164,10 +162,8 @@ function ComparisonTable({ comparison }: { comparison: Record<StudioPolicy, Comp
     <section className="panel comparison-panel" aria-labelledby="comparison-heading">
       <div className="section-heading">
         <div>
-          <p className="eyebrow">Policy laboratory</p>
-          <h2 id="comparison-heading">Same workload. Four scheduling decisions.</h2>
+          <h2 id="comparison-heading">Policy comparison</h2>
         </div>
-        <p className="section-note comparison-note">Proof and observation remain intentionally separate.</p>
       </div>
       <div className="table-scroll">
         <table className="comparison-table">
@@ -219,10 +215,8 @@ export function ResultsPanel({ policy, selected, comparison, running }: ResultsP
     <>
       <div className="results-heading">
         <div>
-          <p className="eyebrow">Current policy · {POLICY_META[policy].short}</p>
-          <h2>Two kinds of evidence</h2>
+          <h2>{POLICY_META[policy].short} results</h2>
         </div>
-        <p>Proof covers the model. Simulation makes its behavior inspectable.</p>
       </div>
       {running && !selected ? (
         <ResultSkeleton />
