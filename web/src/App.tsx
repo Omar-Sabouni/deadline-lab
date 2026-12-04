@@ -500,21 +500,21 @@ function App() {
               <li>
                 <button type="button" onClick={() => runGuidedStep(2, "rm")}>
                   <span className="step-number">01</span>
-                  <span><strong>Establish the proof</strong><small>control_loop C=2 · RM · zero observed misses</small></span>
+                  <span><strong>RM baseline</strong><small>control_loop C=2 · RM · zero observed misses</small></span>
                   <span className="step-action">Run</span>
                 </button>
               </li>
               <li>
                 <button type="button" onClick={() => runGuidedStep(12, "fcfs")}>
                   <span className="step-number">02</span>
-                  <span><strong>Expose policy risk</strong><small>control_loop C=12 · FCFS · two bounded misses</small></span>
+                  <span><strong>FCFS overload</strong><small>control_loop C=12 · FCFS · two bounded misses</small></span>
                   <span className="step-action">Stress</span>
                 </button>
               </li>
               <li>
                 <button type="button" onClick={() => runGuidedStep(16, "rm")}>
                   <span className="step-number">03</span>
-                  <span><strong>Cross the proof boundary</strong><small>control_loop C=16 · RM · proof lost + three misses</small></span>
+                  <span><strong>RM past the proof limit</strong><small>control_loop C=16 · RM · proof lost + three misses</small></span>
                   <span className="step-action">Break</span>
                 </button>
               </li>
@@ -524,7 +524,7 @@ function App() {
 
         <div className="scope-banner" role="note">
           <span aria-hidden="true">◇</span>
-          <p><strong>Model, not measurement.</strong> All included workloads and execution times are synthetic and illustrative. Results are not hardware validation or safety certification.</p>
+          <p>All included workloads and execution times are synthetic and illustrative. Results are not hardware validation or safety certification.</p>
         </div>
 
         <section id="studio-workspace" className="workspace-grid" aria-labelledby="workspace-heading">
@@ -689,7 +689,6 @@ function App() {
 
       <footer>
         <div><strong>DeadlineLab Studio</strong></div>
-        <p>Synthetic workloads · Deterministic analysis · No hardware-validation claim</p>
       </footer>
     </div>
   );

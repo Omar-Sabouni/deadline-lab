@@ -13,24 +13,22 @@ does not claim hardware validation or safety certification.
 
 ![RM execution timeline for the synthetic robotics workload, with patterned task lanes and release, deadline, and preemption markers](results/figures/robotics_timeline.png)
 
-## What makes it more than a scheduler animation
+## Features
 
-- **Proof and observation stay distinct.** RM/FP response-time analysis and the
-  EDF utilization test can establish an unbounded result under documented
-  assumptions. Simulation can expose a concrete miss, but a miss-free finite
-  horizon is never mislabeled as proof.
-- **One authoritative engine.** Native CLI and browser runs share C++ task
-  validation, policy semantics, analysis, simulation, and headroom search; the
-  frontend does not reimplement the scheduler.
-- **Stress testing has mathematical meaning.** WCET proof headroom raises one
-  task budget at a time and finds the last integer budget for which the complete
-  task set remains proven. “Proof lost” is kept separate from “failure proven.”
-- **Traces are explorable.** Compact execution slices make long runs practical
-  in a Web Worker, while full compatibility traces retain release, start,
-  execute, preemption, completion, and deadline-miss events for native analysis.
-- **Evidence is reproducible.** Checked-in CSV/JSON artifacts come from a
-  fixed-seed C++ experiment runner; Python is used only to render accessible,
-  grayscale-readable figures.
+- RM/FP response-time analysis and the EDF utilization test give a result that
+  holds for all time under documented assumptions. Simulation can show a
+  concrete miss, but a miss-free finite run is never reported as a proof.
+- The native CLI and the browser share the same C++ task validation, policy
+  semantics, analysis, simulation, and headroom search; the frontend does not
+  reimplement the scheduler.
+- WCET proof headroom raises one task budget at a time and finds the last
+  integer budget for which the whole task set is still proven schedulable.
+  "Proof lost" is reported separately from "failure proven."
+- Compact execution slices keep long runs fast in a Web Worker, while full
+  traces keep release, start, execute, preemption, completion, and
+  deadline-miss events for native analysis.
+- Checked-in CSV/JSON results come from a fixed-seed C++ experiment runner;
+  Python only renders the figures.
 
 ## Architecture
 
@@ -118,7 +116,7 @@ If the renderer is missing or has the wrong version, the script stops before
 the build with the exact installation command instead of silently omitting
 charts.
 
-## A 60-second walkthrough
+## Walkthrough
 
 1. Load **Robotics control stack** and inspect the separate proof and bounded
    simulation summaries.
@@ -135,10 +133,10 @@ charts.
 
 The longer presentation script is in [docs/demo-script.md](docs/demo-script.md).
 
-## Verified results
+## Results
 
-Every value below is generated from checked-in synthetic inputs. They are
-algorithm and regression evidence—not measurements from a physical processor.
+Every value below is generated from checked-in synthetic inputs, not measured
+on a physical processor.
 
 | Experiment | Reproduced result | What it demonstrates |
 | --- | --- | --- |
@@ -306,9 +304,7 @@ overlap a later release of the same task.
 
 The priority-inversion experiment is a focused H/M/L mutex illustration, not a
 general lock model. DeadlineLab is not an RTOS, hardware timing analyzer,
-multicore scheduler, mixed-criticality solver, or certification tool. A future
-hardware/RTOS trace importer should be based on genuine captured measurements,
-not synthetic telemetry dressed as measured data.
+multicore scheduler, mixed-criticality solver, or certification tool.
 
 ## Development and verification
 

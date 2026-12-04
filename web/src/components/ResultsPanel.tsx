@@ -37,7 +37,7 @@ function ProofPanel({ result }: { result: ResultView }) {
     <section className="result-card proof-card" aria-labelledby="proof-heading">
       <div className="result-card-header">
         <div>
-          <h3 id="proof-heading">Can every job meet its deadline?</h3>
+          <h3 id="proof-heading">Schedulability analysis</h3>
         </div>
         <span className={`status-pill ${tone}`} data-testid="proof-outcome">
           <span className="status-dot" aria-hidden="true" />
@@ -115,7 +115,7 @@ function SimulationPanel({ result }: { result: ResultView }) {
     <section className="result-card simulation-card" aria-labelledby="simulation-heading">
       <div className="result-card-header">
         <div>
-          <h3 id="simulation-heading">What happens inside this horizon?</h3>
+          <h3 id="simulation-heading">Bounded simulation</h3>
         </div>
         <span className={`status-pill ${misses > 0 ? "bad" : "good"}`}>
           <span className="status-dot" aria-hidden="true" />

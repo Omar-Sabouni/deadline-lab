@@ -36,7 +36,7 @@ export function StressPanel({
     <section className="panel stress-panel" aria-labelledby="stress-heading">
       <div className="section-heading">
         <div>
-          <h2 id="stress-heading">How much WCET can the proof absorb?</h2>
+          <h2 id="stress-heading">WCET headroom</h2>
         </div>
         {result?.headroom.applicable ? (
           <span className="status-pill neutral">Integer proof search</span>
@@ -45,8 +45,7 @@ export function StressPanel({
         )}
       </div>
       <p className="section-note">
-        Increase one task’s modeled worst-case execution time while holding the rest constant. This is proof
-        headroom—not a hardware measurement.
+        Increase one task’s modeled worst-case execution time while holding the rest constant.
       </p>
       <div className="stress-layout">
         <div className="stress-controls">
