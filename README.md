@@ -1,7 +1,5 @@
 # DeadlineLab Studio
 
-**Prove the schedule. Stress the assumptions. See the miss.**
-
 DeadlineLab is an interactive real-time scheduling workbench backed by a C++20
 analysis engine. It separates an analytical guarantee from evidence observed in
 a bounded simulation, then makes both inspectable through a native CLI and a

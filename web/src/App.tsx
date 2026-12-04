@@ -479,12 +479,10 @@ function App() {
       <main id="top">
         <section className="hero" aria-labelledby="page-title">
           <div className="hero-copy">
-            <p className="eyebrow">Interactive real-time timing assurance</p>
             <h1 id="page-title">DeadlineLab Studio</h1>
-            <p className="hero-thesis">Prove the schedule. Stress the assumptions. See the miss.</p>
             <p className="hero-detail">
               Edit a modeled control workload and run the same C++20 engine in your browser. Analytical
-              guarantees stay separate from bounded simulation evidence—because “it worked once” is not a proof.
+              guarantees stay separate from bounded simulation evidence.
             </p>
             <div className="hero-actions">
               <button className="button primary" type="button" onClick={() => runGuidedStep(2, "rm")}>Run the guided case</button>
@@ -699,7 +697,7 @@ function App() {
       </main>
 
       <footer>
-        <div><strong>DeadlineLab Studio</strong><span>C++ timing assurance, made inspectable.</span></div>
+        <div><strong>DeadlineLab Studio</strong></div>
         <p>Synthetic workloads · Deterministic analysis · No hardware-validation claim</p>
       </footer>
     </div>

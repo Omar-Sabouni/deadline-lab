@@ -1297,16 +1297,6 @@
     padding-block: clamp(4rem, 8vw, 7.5rem);
   }
 
-  .hero-thesis {
-    max-width: 48rem;
-    margin-top: 1.3rem;
-    color: var(--ink-800);
-    font-size: clamp(1.25rem, 2.2vw, 1.78rem);
-    font-weight: 640;
-    letter-spacing: -0.035em;
-    line-height: 1.25;
-  }
-
   .hero-detail {
     max-width: 46rem;
     margin-top: 1rem;
